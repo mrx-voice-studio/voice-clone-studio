@@ -1,0 +1,15 @@
+{
+  "name": "voice-clone-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "استوديو صوت: كلون صوتك من تسجيل، حوّل أي نص لصوتك، وابعت الناتج على تيليجرام",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "bash test/flow-test.sh"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  }
+}
