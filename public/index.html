@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04141b">
+<title>استوديو الصوت — صوتك على أي نص</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+        <path d="M4 12v0M7.5 8.5v7M11 5v14M14.5 8v8M18 10.5v3M21 12v0"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <h1>استوديو الصوت</h1>
+      <p>سجّل صوتك مرة · اكتب أي نص · اسمعه بصوتك</p>
+    </div>
+  </div>
+  <span id="providerChip" class="chip">...</span>
+</header>
+
+<main>
+  <section class="hero">
+    <h2>صوتك إنت، على <span class="grad-text">أي كلام تكتبه</span></h2>
+    <p>ارفع تسجيل صوتي أو فيديو، اكتب النص، وهيتحول لصوت بنفس النبرة — وتقدر تنزّله أو تبعته على تيليجرام في ثانية.</p>
+    <ul class="hero-tags">
+      <li>mp3 · wav · mp4 · mov</li>
+      <li>جودة 44.1kHz</li>
+      <li>تيليجرام جاهز</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <div class="step"><span class="num">1</span><h3>ارفع التسجيل</h3><span class="step-hint">10 ثواني كفاية · دقيقة لتلاتة أحسن</span></div>
+    <div id="drop" class="drop" tabindex="0" role="button" aria-label="اختيار ملف صوتي أو فيديو">
+      <div class="drop-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+        </svg>
+      </div>
+      <strong>اسحب الملف هنا أو اضغط للاختيار</strong>
+      <span>لو فيديو، إحنا بنستخرج الصوت منه لوحدنا</span>
+      <input id="file" type="file" accept="audio/*,video/*" hidden>
+    </div>
+
+    <div id="uploadInfo" class="upload-info hidden">
+      <div class="row between">
+        <span id="fileName" class="file-name"></span>
+        <span id="fileDur" class="pill"></span>
+      </div>
+      <div class="player" id="previewPlayer">
+        <button class="pbtn" type="button" aria-label="تشغيل">
+          <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6L19 12z"/></svg>
+          <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <div class="ptrack"><i></i></div>
+        <span class="ptime" dir="ltr">0:00</span>
+        <audio id="preview" preload="metadata"></audio>
+      </div>
+      <p id="trimNote" class="muted small hidden"></p>
+    </div>
+    <div id="uploadBar" class="bar hidden"><i></i></div>
+  </section>
+
+  <section class="card">
+    <div class="step"><span class="num">2</span><h3>اعمل كلون للصوت</h3></div>
+    <div class="row gap">
+      <input id="voiceName" class="input" placeholder="اسم الصوت — مثلاً: صوتي" autocomplete="off">
+      <button id="cloneBtn" class="btn">إنشاء الكلون</button>
+    </div>
+    <div id="voices" class="chips"></div>
+    <p class="muted small">الكلون بيتحفظ، فمش محتاج ترفع تاني كل مرة.</p>
+  </section>
+
+  <section class="card">
+    <div class="step"><span class="num">3</span><h3>اكتب النص</h3></div>
+    <textarea id="text" class="textarea" rows="5" placeholder="اكتب النص اللي عايز تسمعه بصوتك…"></textarea>
+    <div class="row between wrap">
+      <span id="count" class="muted small">0 / 5000 حرف</span>
+      <div class="row gap">
+        <button id="enhanceBtn" type="button" class="btn ghost small-btn hidden">حسّن النص</button>
+        <div class="seg" id="fmtSeg" role="group" aria-label="صيغة الملف">
+          <button type="button" data-fmt="mp3" class="on">MP3</button>
+          <button type="button" data-fmt="wav">WAV</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="enhancePanel" class="enhance hidden">
+      <div class="enhance-head">
+        <strong>قبل وبعد التحسين</strong>
+        <span id="enhanceMeta" class="muted small"></span>
+      </div>
+      <div class="enhance-grid">
+        <label class="enh-col">
+          <span class="enh-label">الأصلي</span>
+          <textarea id="origText" class="textarea enh-ta" readonly></textarea>
+        </label>
+        <label class="enh-col">
+          <span class="enh-label">المحسّن <em>(تقدر تعدله)</em></span>
+          <textarea id="enhText" class="textarea enh-ta"></textarea>
+        </label>
+      </div>
+      <div class="row gap wrap">
+        <button id="useEnhanced" type="button" class="btn">استخدم المحسّن</button>
+        <button id="discardEnh" type="button" class="btn ghost">رجّع الأصلي</button>
+      </div>
+    </div>
+
+    <div class="sliders">
+      <label class="slider">
+        <span>السرعة <output id="speedOut">1.0×</output></span>
+        <input id="speed" type="range" min="0.7" max="1.2" step="0.05" value="1">
+      </label>
+      <label class="slider">
+        <span>الثبات <output id="stabOut">0.50</output></span>
+        <input id="stability" type="range" min="0" max="1" step="0.05" value="0.5">
+      </label>
+    </div>
+
+    <label class="switch">
+      <input type="checkbox" id="segMode" checked>
+      <span class="switch-track"></span>
+      <span class="switch-label">نبرة متغيرة <em>(مقاطع بسرعات وتعبير مختلف)</em></span>
+    </label>
+
+    <button id="genBtn" class="btn big">حوّل النص لصوتي</button>
+  </section>
+
+  <section class="card">
+    <div class="step"><span class="num">4</span><h3>النتيجة</h3></div>
+    <p id="noResult" class="muted">لسه مفيش صوت — خلّص الخطوات 1 لـ3.</p>
+    <div id="result" class="hidden">
+      <div class="player" id="resultPlayer">
+        <button class="pbtn" type="button" aria-label="تشغيل">
+          <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6L19 12z"/></svg>
+          <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <div class="ptrack"><i></i></div>
+        <span class="ptime" dir="ltr">0:00</span>
+        <audio id="player" preload="metadata"></audio>
+      </div>
+      <div class="row gap wrap">
+        <a id="dl" class="btn ghost" download>تحميل الملف</a>
+        <button id="tgBtn" class="btn">ابعت على تيليجرام</button>
+      </div>
+      <p id="resultMeta" class="muted small"></p>
+    </div>
+  </section>
+
+  <details class="card settings">
+    <summary>إعدادات تيليجرام والمحرك</summary>
+    <div class="settings-body">
+      <p class="muted small">تيليجرام: اعمل بوت من @BotFather، هات التوكن، وابعت رسالة للبوت الأول وبعدين هات الـ chat id.</p>
+      <div class="row gap wrap">
+        <input id="tgToken" class="input" placeholder="توكن البوت" autocomplete="off">
+        <input id="tgChat" class="input" placeholder="chat id" autocomplete="off">
+        <button id="saveTg" class="btn ghost">حفظ</button>
+      </div>
+      <div id="providerList" class="providers"></div>
+    </div>
+  </details>
+
+  <footer class="foot">
+    <span>استوديو الصوت</span>
+    <span id="footProvider">—</span>
+  </footer>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
