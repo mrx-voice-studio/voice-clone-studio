@@ -1,0 +1,132 @@
+{
+  "active": "fish",
+  "output": {
+    "defaultFormat": "mp3",
+    "sampleRate": 44100,
+    "maxChars": 5000,
+    "maxCloneSeconds": 90,
+    "segments": {
+      "maxSegments": 6,
+      "pauseMs": 320,
+      "speeds": [
+        1.0,
+        0.94,
+        1.06,
+        0.97,
+        1.03,
+        0.95
+      ],
+      "temperatures": [
+        0.7,
+        0.85,
+        0.6,
+        0.8,
+        0.65,
+        0.75
+      ],
+      "tags": [
+        "",
+        "[soft]",
+        "",
+        "[emphasis]",
+        "",
+        "[sighing]"
+      ]
+    }
+  },
+  "providers": {
+    "fish": {
+      "label": "Fish Audio",
+      "apiKeyEnv": "FISH_API_KEY",
+      "baseUrl": "https://api.fish.audio",
+      "model": "s3-pro-free",
+      "cloneModel": "fast",
+      "arabic": "عربي أصلي (Tier 1)",
+      "freeTier": "8,000 كريدت/شهر (~7 دقايق) + s3-pro-free مجاني للاختبار",
+      "notes": "أرخص وأسرع تجربة مجانية فيها كلون. النموذج المجاني s3-pro-free للاختبار والتطوير.",
+      "ttsDefaults": {
+        "latency": "normal",
+        "mp3_bitrate": 192,
+        "language": "ar",
+        "top_p": 0.7,
+        "repetition_penalty": 1.2
+      }
+    },
+    "elevenlabs": {
+      "label": "ElevenLabs",
+      "apiKeyEnv": "ELEVENLABS_API_KEY",
+      "baseUrl": "https://api.elevenlabs.io",
+      "model": "eleven_v4",
+      "arabic": "عربي مدعوم (v4: +90 لغة)",
+      "freeTier": "10,000 كريدت/شهر — لكن الكلون مش متاح غير على Starter من 6$/شهر",
+      "notes": "أعلى جودة في السوق، وأغلى. الكلون الفوري (IVC) بيبدأ من خطة Starter."
+    },
+    "minimax": {
+      "label": "MiniMax",
+      "apiKeyEnv": "MINIMAX_API_KEY",
+      "baseUrl": "https://api.minimax.io",
+      "model": "speech-2.8-hd",
+      "arabic": "عربي مدعوم (language_boost: Arabic، 40 لغة)",
+      "freeTier": "10 آلاف كريدت في التطبيق (~12 دقيقة) — الـAPI بالاستهلاك",
+      "notes": "الأرخص في السعر لكل حرف، وكلون بـ1.5$ للصوت الواحد."
+    },
+    "cartesia": {
+      "label": "Cartesia",
+      "apiKeyEnv": "CARTESIA_API_KEY",
+      "baseUrl": "https://api.cartesia.ai",
+      "model": "sonic-3.6",
+      "version": "2025-04-16",
+      "arabic": "عربي مدعوم (42 لغة)",
+      "freeTier": "20,000 كريدت/شهر — بدون كلون على المجاني (الكلون على Pro من 5$/شهر)",
+      "notes": "أسرع استجابة (latency منخفضة) — مناسب للبوتات الحية أكتر من التعليق الصوتي."
+    },
+    "mock": {
+      "label": "وضع تجريبي (بدون مفتاح)",
+      "requiresKey": false,
+      "arabic": "—",
+      "freeTier": "مجاني بالكامل — بيولّد نغمة اختبار بدل الصوت",
+      "notes": "بيشتغل من غير أي مفتاح. الغرض منه تجربة التدفق كامل: رفع، كلون، توليد، تحميل، تيليجرام."
+    }
+  },
+  "llm": {
+    "active": "gemini",
+    "maxChars": 1500,
+    "providers": {
+      "groq": {
+        "label": "Groq",
+        "apiKeyEnv": "GROQ_API_KEY",
+        "baseUrl": "https://api.groq.com/openai/v1",
+        "model": "openai/gpt-oss-120b",
+        "style": "openai",
+        "freeTier": "مجاني بدون كارت: 10 طلب/دقيقة و100 طلب/يوم لكل موديل (200 ألف توكن/يوم)"
+      },
+      "gemini": {
+        "label": "Google Gemini",
+        "apiKeyEnv": "GEMINI_API_KEY",
+        "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+        "model": "gemini-3.1-flash-lite",
+        "style": "gemini",
+        "freeTier": "مجاني بدون كارت — حدود لكل موديل من لوحة AI Studio، بس البيانات في الطبقة المجانية بتستخدم لتحسين خدمات جوجل",
+        "fallbackModels": [
+          "gemini-3.5-flash",
+          "gemini-flash-latest",
+          "gemini-2.5-flash-lite"
+        ]
+      },
+      "openrouter": {
+        "label": "OpenRouter",
+        "apiKeyEnv": "OPENROUTER_API_KEY",
+        "baseUrl": "https://openrouter.ai/api/v1",
+        "model": "google/gemma-3-27b-it:free",
+        "style": "openai",
+        "freeTier": "موديلات :free مجانية — 20 طلب/دقيقة و50 طلب/يوم (بتزيد لـ1000 بعد شراء 10 كريدت)"
+      },
+      "off": {
+        "label": "مقفول (من غير تحسين نص)",
+        "requiresKey": false,
+        "style": "off",
+        "freeTier": "الزرار بيختفي والأداة بتشتغل عادي"
+      }
+    }
+  }
+}
